@@ -93,6 +93,17 @@ graphic needs to differ from the shared defaults.
   full-frame background color anywhere in the component), for compositing over
   other footage.
 
+A few more flashy, effect-driven templates on top of the minimal set above:
+
+- **ParticleBurstTitle** — title text with particles bursting outward on entrance.
+  Uses `random()` from `remotion` (not `Math.random()`) so the burst is identical
+  on every render — required for deterministic video output.
+- **GradientWave** — a continuously drifting multi-color gradient background
+  (three radial gradients animated on independent sine/cosine paths) behind a
+  glowing title.
+- **GlitchText** — chromatic-aberration (RGB-split) glitch effect that's chaotic
+  on entrance and settles into a clean, readable hold.
+
 Every composition uses `useCurrentFrame` + `spring`/`interpolate` for its entrance
 and a matching exit before `durationInFrames` ends, so nothing pops in or cuts out
 mid-animation. `src/animations.ts` has a shared `useEnterExitProgress()` helper for

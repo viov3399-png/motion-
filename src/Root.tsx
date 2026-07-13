@@ -4,6 +4,9 @@ import {TitleCard, titleCardSchema} from './compositions/TitleCard';
 import {LowerThird, lowerThirdSchema} from './compositions/LowerThird';
 import {KineticText, kineticTextSchema} from './compositions/KineticText';
 import {TransparentOverlay, transparentOverlaySchema} from './compositions/TransparentOverlay';
+import {ParticleBurstTitle, particleBurstTitleSchema} from './compositions/ParticleBurstTitle';
+import {GradientWave, gradientWaveSchema} from './compositions/GradientWave';
+import {GlitchText, glitchTextSchema} from './compositions/GlitchText';
 
 // To add a new graphic:
 // 1. Create src/compositions/YourGraphic.tsx exporting a component + a zod schema.
@@ -69,6 +72,52 @@ export const RemotionRoot: React.FC = () => {
 				defaultProps={{
 					label: 'NEW',
 					badgeColor: '#5b8cff',
+					textColor: '#ffffff',
+				}}
+			/>
+			<Composition
+				id="ParticleBurstTitle"
+				component={ParticleBurstTitle}
+				durationInFrames={DEFAULT_DURATION_IN_FRAMES}
+				fps={VIDEO_FPS}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				schema={particleBurstTitleSchema}
+				defaultProps={{
+					title: 'Big Reveal',
+					subtitle: 'Particles burst on entrance',
+					backgroundColor: '#0b0b12',
+					textColor: '#ffffff',
+					particleColor: '#5b8cff',
+				}}
+			/>
+			<Composition
+				id="GradientWave"
+				component={GradientWave}
+				durationInFrames={DEFAULT_DURATION_IN_FRAMES}
+				fps={VIDEO_FPS}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				schema={gradientWaveSchema}
+				defaultProps={{
+					title: 'Flowing Gradient',
+					colorA: '#ff5b8c',
+					colorB: '#5b8cff',
+					colorC: '#8c5bff',
+					textColor: '#ffffff',
+				}}
+			/>
+			<Composition
+				id="GlitchText"
+				component={GlitchText}
+				durationInFrames={DEFAULT_DURATION_IN_FRAMES}
+				fps={VIDEO_FPS}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				schema={glitchTextSchema}
+				defaultProps={{
+					text: 'GLITCH',
+					backgroundColor: '#0b0b0f',
 					textColor: '#ffffff',
 				}}
 			/>
